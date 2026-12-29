@@ -1,0 +1,24 @@
+PASSED	seed 11: all shares, means, ns, sds and intervals equal the planted ones	ours=used 0.416854 n 890; job means 36.5946/40.3278/34.9627/36.6915	target=used 0.416854 n 890; job means 36.5946/40.3278/34.9627/36.6915
+PASSED	seed 11 P1 wrong filter (non-completers kept as non-users) must differ	ours=used_12m.n,used_12m.share,used_12m.sd,used_12m.lo,used_12m.hi,monthly_or_more.n	target=a difference
+PASSED	seed 11 P2 wrong classification (used = monthly or more) must differ	ours=used_12m.share,used_12m.sd,used_12m.lo,used_12m.hi,monthly_or_more.share,monthly_or_more.sd	target=a difference
+PASSED	seed 11 P3 wrong weight (core weight of Feb 2024) must differ	ours=used_12m.share,used_12m.sd,used_12m.lo,used_12m.hi,monthly_or_more.share,monthly_or_more.sd	target=a difference
+PASSED	seed 11 P4 wrong filter (started the module = sample) must differ	ours=used_12m.n,used_12m.share,used_12m.sd,used_12m.lo,used_12m.hi,monthly_or_more.n	target=a difference
+PASSED	seed 11 P5 wrong aggregation (Graph 2.A blanks as zero) must differ	ours=productivity.n,productivity.mean,productivity.sd,productivity.lo,productivity.hi,new_job.n	target=a difference
+PASSED	seed 11 P6 wrong item filter (Q2.2 over working only) must differ	ours=new_job.n,new_job.mean,new_job.sd,new_job.lo,new_job.hi	target=a difference
+PASSED	seed 22: all shares, means, ns, sds and intervals equal the planted ones	ours=used 0.500000 n 890; job means 36.6117/40.3024/37.5187/37.6987	target=used 0.500000 n 890; job means 36.6117/40.3024/37.5187/37.6987
+PASSED	seed 22 P1 wrong filter (non-completers kept as non-users) must differ	ours=used_12m.n,used_12m.share,used_12m.sd,used_12m.lo,used_12m.hi,monthly_or_more.n	target=a difference
+PASSED	seed 22 P2 wrong classification (used = monthly or more) must differ	ours=used_12m.share,used_12m.sd,used_12m.lo,used_12m.hi,monthly_or_more.share,monthly_or_more.sd	target=a difference
+PASSED	seed 22 P3 wrong weight (core weight of Feb 2024) must differ	ours=used_12m.share,used_12m.sd,used_12m.lo,used_12m.hi,monthly_or_more.share,monthly_or_more.sd	target=a difference
+PASSED	seed 22 P4 wrong filter (started the module = sample) must differ	ours=used_12m.n,used_12m.share,used_12m.sd,used_12m.lo,used_12m.hi,monthly_or_more.n	target=a difference
+PASSED	seed 22 P5 wrong aggregation (Graph 2.A blanks as zero) must differ	ours=productivity.n,productivity.mean,productivity.sd,productivity.lo,productivity.hi,new_job.n	target=a difference
+PASSED	seed 22 P6 wrong item filter (Q2.2 over working only) must differ	ours=new_job.n,new_job.mean,new_job.sd,new_job.lo,new_job.hi	target=a difference
+PASSED	seed 33: all shares, means, ns, sds and intervals equal the planted ones	ours=used 0.325843 n 890; job means 38.2393/38.9816/36.7149/36.5015	target=used 0.325843 n 890; job means 38.2393/38.9816/36.7149/36.5015
+PASSED	seed 33 P1 wrong filter (non-completers kept as non-users) must differ	ours=used_12m.n,used_12m.share,used_12m.sd,used_12m.lo,used_12m.hi,monthly_or_more.n	target=a difference
+PASSED	seed 33 P2 wrong classification (used = monthly or more) must differ	ours=used_12m.share,used_12m.sd,used_12m.lo,used_12m.hi,monthly_or_more.share,monthly_or_more.sd	target=a difference
+PASSED	seed 33 P3 wrong weight (core weight of Feb 2024) must differ	ours=used_12m.share,used_12m.sd,used_12m.lo,used_12m.hi,monthly_or_more.share,monthly_or_more.sd	target=a difference
+PASSED	seed 33 P4 wrong filter (started the module = sample) must differ	ours=used_12m.n,used_12m.share,used_12m.sd,used_12m.lo,used_12m.hi,monthly_or_more.n	target=a difference
+PASSED	seed 33 P5 wrong aggregation (Graph 2.A blanks as zero) must differ	ours=productivity.n,productivity.mean,productivity.sd,productivity.lo,productivity.hi,new_job.n	target=a difference
+PASSED	seed 33 P6 wrong item filter (Q2.2 over working only) must differ	ours=new_job.n,new_job.mean,new_job.sd,new_job.lo,new_job.hi	target=a difference
+PASSED	missing input stops with a message	ours=STOP: input module.csv is missing in the inputs folder	target=STOP: input module.csv is missing ...
+PASSED	printed sd 0.496 fits sqrt(p(1-p)) of printed share 0.437 on 890 (a 0/1 mean; this does not tell weighted from unweighted)	ours=0.4962 to 0.4964	target=0.496
+PASSED	printed sd 0.361 fits sqrt(p(1-p)) of printed share 0.154 on 890 (a 0/1 mean; this does not tell weighted from unweighted)	ours=0.3607 to 0.3616	target=0.361

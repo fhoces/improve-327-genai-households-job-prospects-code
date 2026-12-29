@@ -1,0 +1,9 @@
+{
+  "q1_never_code": {"value": 1, "where": "WP 1197 appendix questionnaire, Q1: 'Did not use in the past 12 months' is the first of five answers; export coding not printed, answers assumed coded 1 to 5 in printed order"},
+  "sample_rule": {"value": "q1_answered", "where": "WP 1197 Table A1 (Obs 890 for the use dummy) and p.4 note 1; the bulletin's 893 (note 2) is not explained. Options: q1_answered, started_module"},
+  "weighted": {"value": false, "where": "Not in the bulletin or WP 1197 (no word 'weight'). Option true: core SCE weight of the survey month, merged on userid"},
+  "ci_method": {"value": "t", "where": "Bulletin Graph 1 note: '95% confidence intervals'; method not stated. Options: t, normal, wilson"},
+  "sd_ddof": {"value": 1, "where": "WP 1197 Table A1 'Std. Dev.'; not stated. 1 = sample standard deviation"},
+  "job_items_blank": {"value": "drop", "where": "Bulletin Graph 2.A note and p.4 (27 to 30, 13) against WP 1197 Table A1 (22.8, 20.7, 9.8, 9.3 on 890); questionnaire Q2.1 to Q3.2 asked only if working (Q2.2: or looking for work). Options: drop, zero"},
+  "survey_month": {"value": 202402, "where": "Bulletin p.2: 'The February 2024 survey included an additional ad hoc module'"}
+}

@@ -1,0 +1,44 @@
+Frozen note, study 327, "Survey evidence on gen AI and households: job prospects amid trust concerns" (Aldasoro, Armantier, Doerr, Gambacorta and Oliviero, BIS Bulletin 86, 23 April 2024)
+Written before any result of our code was seen. Clock (from the command date): Mon Dec 28 23:09:55 PST 2026
+
+Versions read: BIS Bulletin 86 (9 pages, the scored version) and, for the level, BIS Working Paper 1197 "The gen AI gender gap" by the same five authors on the same module (July 2024; its Table A1 and its appendix questionnaire).
+
+Main number: share of respondents who used gen AI tools at least once in the past 12 months. Bulletin p.2: almost half of respondents used gen AI tools at least once in the past 12 months (Graph 1.A); key takeaways: the same "almost half". The level is printed in WP 1197, Table A1, row "Have you used AI tools in the past 12 months? (0/1)": Obs 890, mean .437, sd .496. Target 43.7 percent.
+Side numbers of the same paragraph and of the bulletin's second headline (Graph 2.A, p.3 to 4):
+- a quarter use them at least monthly and 14% at least weekly (bulletin p.2). WP 1197 Table A1 prints the weekly share as .154 on 890 (a difference inside the authors' own documents; diagnostic, not a target of ours).
+- Graph 2.A: average chances (0 to 100) that AI will raise productivity at work (Q2.1) and help find new job opportunities (Q2.2) "average between 27% and 30%"; chances of losing the current job (Q3.1) or a lower salary (Q3.2): "only a 13% chance" (bulletin p.4). By eye from the graph: about 30, 27, 13.5 and 13 (triage reading). WP 1197 Table A1 prints 22.772, 20.698, 9.774 and 9.289, each on 890 observations.
+
+Route: 3 (key data private, method described). The module answers are not posted by the New York Fed. Searched for this build on 28 Dec 2026: gh search repos ("gen AI households", "bisbull86"): 0; tools/datacite_search.py for 327: 0 candidates; one web search on the SCE February 2024 gen AI module: no data, table or chart data of the module; the Liberty Street Economics post of October 2024 (same February 2024 SCE, "supplemental questions") prints "Of our sample, 31 percent had used a genAI tool" and links no data (a different number, not the bulletin's headline; reported to the project lead, not built on). The same SCE pages were looked at the same day for study 3551 (core and other modules public, no gen AI module). Level reachable: 4, "our code, never run on the authors' data".
+Starting point: our own public code for study 3551 on the same module (github.com/fhoces/improve-3551-genai-gender-gap-code): its use dummy, its completers rule, its weight switch and the shape of its made-up files. The gender merge is not needed here.
+
+Match rule (for any run on the authors' data, which we cannot do): within 4 percent in levels and the same direction; AND, because the share has three printed digits (.437), the band alone decides; for the side numbers with two digits (14, 27, 30, 13, a quarter) the result must also round to the printed digits. Both conditions hold together. On made-up files the rule is replaced by: our code must return exactly the shares, counts and means that the generator planted, computed by the generator from its planted counts, independently of our code.
+
+Chain as the bulletin, WP 1197 and its questionnaire describe it:
+1. Module file of February 2024: one row per household head to whom the module was fielded (1,024, WP 1197 p.4 note 1); 890 completed it. Q1 (questionnaire, WP 1197 appendix): five answers in this order: did not use in the past 12 months; less than once a month; once a month; once a week; more than once a week.
+2. Dummy (bulletin Graph 1 note): 0 if "Never", 1 for any of the four other answers.
+3. Main number: mean of the dummy over respondents with an answer to Q1. Graph 1.A also shows 95 percent intervals.
+4. Side shares: at least once a month = answers 3 to 5; at least once a week = answers 4 and 5.
+5. Graph 2.A: the mean of each of Q2.1, Q2.2, Q3.1, Q3.2 (0 to 100). Q2.1, Q3.1 and Q3.2 are asked "If currently working", Q2.2 "If currently working or looking for work" (questionnaire). So these items are blank for respondents not asked.
+
+Choices the paper leaves open (switches in code/settings.json, with the place in the paper):
+- q1_never_code = 1: export coding of "did not use" not printed; answers assumed coded 1 to 5 in printed order (as for 3551).
+- sample_rule = q1_answered: the denominator is the respondents with a non-blank Q1 (890 in WP 1197 Table A1). The bulletin's 893 (note 2) is not explained in either document; option started_module (any module answer) is kept as a switch for a run on the real data and is a planted error on made-up files, where it differs.
+- weighted = false: no weight is named in the bulletin or WP 1197 (search "weight": no hit in either). Option: the core SCE weight of February 2024 merged on userid.
+- ci_method = t: 95 percent interval of a mean, mean +/- t(0.975, n-1) x sd / sqrt(n) (the interval of a mean in common statistical software); options normal, wilson. Not stated.
+- sd_ddof = 1: sample standard deviation (WP 1197 Table A1 sd .496 fits sqrt(p(1-p)) of .437 either way).
+- job_items_blank = drop: Graph 2.A means are over respondents who answered each item (the respondents asked). Reason: the bulletin's 27 to 30 and 13 are above WP 1197 Table A1's 22.8, 20.7, 9.8 and 9.3 on 890 observations, and each Table A1 mean divided by the share working in WP 1197 Table 2 (63 percent full time plus 11 percent part time) is near the bulletin's numbers, which fits blanks counted as zero in Table A1 and left out in the bulletin. This reading rests on printed numbers only (seen). Option: zero (blank counted as 0, the WP 1197 reading).
+- survey_month = 202402.
+
+Inputs: no real input for any number. Made-up files from test/make_fake.py (fixed seeds), shaped like the real ones: core.csv of February 2024 with the public SCE column names date, userid, tenure, weight (1,129 rows, as in the public core file of February 2024 per the 3551 build); module.csv (userid, date, Q0, Q1, Q2_1, Q2_2, Q3_1, Q3_2, Q4_1, Q4_2) of 1,024 rows, 134 non-completers, of whom some answered Q0 only and quit, the rest blank; about 74 percent of completers working (Q2_1, Q2_2, Q3_1, Q3_2 filled), some looking for work (Q2_2 only), the rest blank on all four.
+
+Tests that must pass: on three made-up files (different seeds, different planted counts) the code returns the generator's n, share, sd and interval of the use dummy, the monthly and weekly shares, and the four Graph 2.A means and counts, equal to 1e-12; missing input stops with a message.
+Tests that must fail (planted errors, each run against the generator's truth):
+- P1 wrong filter: non-completers kept and coded 0 ("did not use").
+- P2 wrong classification: dummy = 1 only for monthly use or more (answers 3 to 5).
+- P3 wrong weight: shares weighted by the core weight of February 2024 (the generator makes weights differ with use).
+- P4 wrong filter: started_module (a respondent who answered Q0 only counts in the denominator).
+- P5 wrong aggregation: Graph 2.A blanks counted as zero.
+- P6 wrong item: Q2.2 averaged over working respondents only (dropping those looking for work).
+What I had seen of the result before this note: the printed numbers above, the 3551 build's made-up files and its code. No output of our code for this study.
+
+Note for the public copy (28 December 2026, second check): two sentences quoted from the bulletin above were replaced by paraphrases with the same numbers. Nothing else was changed.
