@@ -5,14 +5,14 @@
 | Study | Survey evidence on gen AI and households: job prospects amid trust concerns |
 | Authors | Iñaki Aldasoro, Olivier Armantier, Sebastian Doerr, Leonardo Gambacorta and Tommaso Oliviero, 2024 |
 | Version used | BIS Bulletin 86, 23 April 2024, https://www.bis.org/publ/bisbull86.htm, read with BIS Working Paper 1197 by the same authors on the same survey module |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 4 of 7: code written from the paper, tested on made-up files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 3 of 6: code written from the paper, tested on made-up files; mark "our code, never run on the authors' data" |
 | Date | 28 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 3.59 dollars at API list prices: 1.64 for the searches, the code and its checks and 1.95 for the second check and this repository |
 
 ## 1. Summary
-The bulletin's main finding, that almost half of US household heads used gen AI tools in the past 12 months (43.7 percent in Table A1 of Working Paper 1197), comes from a survey module whose answers are not public, and no code was published. This repository adds code written from the bulletin and the module's questionnaire that computes that share, its 95 percent interval, the monthly and weekly shares, and the four averages of the bulletin's job prospects chart (Graph 2.A). The code was tested only on made-up files shaped like the module, so the score rises to 4 and the number itself was not reproduced.
+The bulletin's main finding, that almost half of US household heads used gen AI tools in the past 12 months (43.7 percent in Table A1 of Working Paper 1197), comes from a survey module whose answers are not public, and no code was published. This repository adds code written from the bulletin and the module's questionnaire that computes that share, its 95 percent interval, the monthly and weekly shares, and the four averages of the bulletin's job prospects chart (Graph 2.A). The code was tested only on made-up files shaped like the module, so the score rises to 3 and the number itself was not reproduced.
 
 ## 2. What the authors published
 The bulletin and Working Paper 1197, with the module's full questionnaire in the working paper's appendix. No code and no data. Searched on 28 December 2026: GitHub repositories (two searches, no result), DataCite (no candidate), one web search on the module. The New York Fed posts public microdata of the core survey and of several other modules, not of this module (checked the same day for an earlier improvement on the same module). A New York Fed blog post of October 2024 on questions added to the same February 2024 survey prints a different share (31 percent of its sample had used a gen AI tool) and links no data.
